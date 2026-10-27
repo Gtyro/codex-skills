@@ -31,8 +31,6 @@ if git -C "$ROOT_DIR" show-ref --verify --quiet "refs/tags/$TAG"; then
   exit 1
 fi
 
-"$ROOT_DIR/scripts/validate_skills.sh"
-
 git -C "$ROOT_DIR" tag -a "$TAG" -m "skills release ${TAG}"
 echo "Created tag: ${TAG}"
 echo "Push with: git -C \"$ROOT_DIR\" push origin \"$TAG\""

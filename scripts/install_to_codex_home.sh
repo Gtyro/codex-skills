@@ -53,7 +53,7 @@ fi
 mkdir -p "$DEST_DIR"
 
 for skill_name in "${skills[@]}"; do
-  src_dir="${ROOT_DIR}/${skill_name}"
+  src_dir="${ROOT_DIR}/skills/${skill_name}"
   dst_dir="${DEST_DIR}/${skill_name}"
 
   if [[ ! -f "${src_dir}/SKILL.md" ]]; then
@@ -73,5 +73,3 @@ for skill_name in "${skills[@]}"; do
   rsync -a "$src_dir/" "$dst_dir/"
   echo "Installed ${skill_name} -> ${dst_dir}"
 done
-
-echo "Done. Restart Codex to pick up new skills."

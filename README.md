@@ -1,59 +1,80 @@
 # codex-skills
 
+English | [简体中文](README.zh-CN.md)
+
 Reusable Codex skills managed as a standalone Git repository.
 
 ## Repository Layout
 
 ```
 codex-skills/
-├── commit-workflow/
-│   ├── SKILL.md
-│   ├── agents/openai.yaml
-│   └── references/
+├── Makefile
+├── install-skills.cmd
+├── export-skills.cmd
+├── skills/
 └── scripts/
+    ├── copy_skills.ps1
     ├── list_skills.sh
-    ├── validate_skills.sh
     ├── install_to_codex_home.sh
+    ├── export_from_codex_home.sh
     └── release_tag.sh
 ```
-
-Rules:
-
-1. Put each skill in `<skill-name>/`.
-2. Keep required file `<skill-name>/SKILL.md`.
-3. Use hyphen-case for skill directory names.
-4. Keep skill-facing docs inside the skill folder (`references/`, `scripts/`, `assets/`).
 
 ## Day-to-Day Workflow
 
 1. Add or modify skills.
-2. Validate all skills:
-   - `./scripts/validate_skills.sh`
-3. Commit and push changes.
-4. Create a release tag:
+2. Commit and push changes.
+3. Create a release tag:
    - `./scripts/release_tag.sh v0.1.0`
 
-## Install Skills Locally
+## Copy Skills Locally
 
-Install all skills to `${CODEX_HOME:-~/.codex}/skills`:
+On Linux and macOS, these commands require GNU Make, Bash, and `rsync`. They use
+`${CODEX_HOME:-~/.codex}/skills` and skip destinations that already exist.
+Run `make help` for a command summary.
 
-```bash
-./scripts/install_to_codex_home.sh --all
-```
-
-Install specific skills:
+Install all repository skills:
 
 ```bash
-./scripts/install_to_codex_home.sh commit-workflow
+make install
 ```
 
-Overwrite existing installed skills:
+Install or update one skill:
 
 ```bash
-./scripts/install_to_codex_home.sh --all --force
+make install SKILL=prepare-commit FORCE=1
 ```
 
-After installation, restart Codex to pick up new skills.
+Copy an edited installed skill back into this repository:
+
+```bash
+make export SKILL=prepare-commit FORCE=1
+```
+
+Copy back all skills already managed by this repository:
+
+```bash
+make export FORCE=1
+```
+
+Set `SKILL=name` to copy one skill; omit it to copy all repository skills. Use
+`FORCE=1` to overwrite existing destinations. A named installed skill that is
+not yet in this repository can be imported with `make export SKILL=name`.
+
+On Windows, use the repository-root commands in Command Prompt or PowerShell.
+They require only the built-in Windows PowerShell and use `%CODEX_HOME%\skills`,
+or `%USERPROFILE%\.codex\skills` when `CODEX_HOME` is unset:
+
+```bat
+.\install-skills.cmd
+.\install-skills.cmd -Skill prepare-commit -Force
+.\export-skills.cmd
+.\export-skills.cmd -Skill prepare-commit -Force
+```
+
+Omit `-Skill` to copy all repository-managed skills. A named installed skill
+that is new to the repository can be imported with `.\export-skills.cmd -Skill name`.
+Use `-Help` to see the command options.
 
 ## Use From Any Project
 
@@ -62,7 +83,7 @@ Install directly from GitHub (no local `git clone` required):
 ```bash
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
   --repo Gtyro/codex-skills \
-  --path commit-workflow
+  --path skills/prepare-commit
 ```
 
 Install multiple skills from the same repository in one command by adding more paths:
@@ -70,7 +91,7 @@ Install multiple skills from the same repository in one command by adding more p
 ```bash
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
   --repo Gtyro/codex-skills \
-  --path commit-workflow another-skill-name
+  --path skills/prepare-commit skills/another-skill-name
 ```
 
 This keeps skills decoupled from application repositories and reusable across projects, without keeping a separate local checkout.

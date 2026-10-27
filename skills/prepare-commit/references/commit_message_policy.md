@@ -35,13 +35,6 @@ Examples:
 2. `feat(api): add optimize job resume endpoint`
 3. `docs: clarify deployment rollback procedure`
 
-## Scope Selection
-
-Pick the most specific stable scope from changed paths:
-
-1. `frontend`, `backend`, `worker`, `infra`, `docs`, `tests`
-2. Omit scope when changes are wide or no single scope dominates.
-
 ## Type Selection Heuristic
 
 1. Behavior bug fix -> `fix`

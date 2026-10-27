@@ -1,9 +1,9 @@
 ---
-name: commit-workflow
+name: prepare-commit
 description: Stage git changes with git add and create, validate, or rewrite commit messages that follow Conventional Commits plus project-specific commit policy. Use when a user asks to auto-stage changes, asks for commit subjects/bodies, asks whether a message is compliant, requests a commit command, or needs message alternatives after code changes.
 ---
 
-# Commit Workflow
+# Prepare Commit
 
 Stage changes safely, then generate commit messages that are machine-checkable and team-compliant.
 
@@ -11,7 +11,7 @@ Stage changes safely, then generate commit messages that are machine-checkable a
 
 1. Read project policy sources before writing any message.
 2. Prefer local policy precedence:
-   - `.github/` rules, `CONTRIBUTING.md`, `docs/engineering/*`
+   - `CONTRIBUTING.md`
    - `AGENTS.md` or repo-specific operational instructions
    - Team default policy when repo policy is missing
 3. Inspect workspace state with `git status --short`.
@@ -57,5 +57,7 @@ When asked for commit text, return:
 2. Up to two alternatives only when tradeoffs are meaningful.
 3. A short staged-file summary when staging was performed.
 4. A `git commit -m "..."` command only if the user asks for a command.
+
+Always present every full commit message in a fenced code block so it is easy to copy exactly.
 
 Use [references/commit_message_policy.md](references/commit_message_policy.md) for allowed types, scope guidance, staging examples, edge cases, and review checklist.
