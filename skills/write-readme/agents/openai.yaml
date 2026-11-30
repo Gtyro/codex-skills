@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write README"
+  short_description: "Create and update READMEs from a defined heading list."
+  default_prompt: "Use $write-readme to create or update this project's README, selecting headings only from the skill's provided list and keeping their listed order."
